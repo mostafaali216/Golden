@@ -1,0 +1,11 @@
+{
+  "appId": "com.golden.center",
+  "appName": "Golden",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#0b1b3a" },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0b1b3a" }
+  }
+}

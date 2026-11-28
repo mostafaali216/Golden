@@ -1,0 +1,35 @@
+name: Build Golden apps
+on:
+  workflow_dispatch:
+    inputs:
+      server_url: { description: "عنوان الخادم الرئيسي (https://...)", required: true }
+  push: { tags: ["v*"] }
+env:
+  GOLDEN_SERVER: ${{ github.event.inputs.server_url || vars.GOLDEN_SERVER }}
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/android
+      - run: npm run build:apk
+        working-directory: apps/android
+      - uses: actions/upload-artifact@v4
+        with: { name: Golden-apk, path: apps/android/android/app/build/outputs/apk/debug/*.apk }
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/desktop
+      - run: npm run build:exe
+        working-directory: apps/desktop
+      - uses: actions/upload-artifact@v4
+        with: { name: Golden-windows, path: apps/desktop/dist/*.exe }
